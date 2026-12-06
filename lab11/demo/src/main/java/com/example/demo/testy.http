@@ -1,0 +1,71 @@
+### 1. POST - Dodanie nowej lokalizacji (Warszawa)
+POST http://localhost:55585/api/locations
+Content-Type: application/json
+
+{
+  "city": "Warsaw",
+  "country": "Poland",
+  "latitude": 52.2297,
+  "longitude": 21.0122
+}
+
+### 2. POST - Dodanie drugiej lokalizacji (Kraków)
+POST http://localhost:55585/api/locations
+Content-Type: application/json
+
+{
+  "city": "Krakow",
+  "country": "Poland",
+  "latitude": 50.0647,
+  "longitude": 19.9450
+}
+
+### 3. GET - Pobranie wszystkich lokalizacji
+GET http://localhost:55585/api/locations
+
+### 4. POST - Dodanie pomiaru pogodowego dla lokalizacji nr 1
+POST http://localhost:55585/api/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-06",
+  "temperature": 4.5,
+  "humidity": 82.0,
+  "pressure": 1015.0,
+  "windSpeed": 12.5,
+  "location": "http://localhost:55585/api/locations/1"
+}
+
+### 5. GET - Pobranie wszystkich pomiarów
+GET http://localhost:55585/api/measurements
+
+### 6. PATCH - Częściowa aktualizacja lokalizacji nr 1 (tylko zmiana pola)
+PATCH http://localhost:55585/api/locations/1
+Content-Type: application/json
+
+{
+  "latitude": 52.2300
+}
+
+### 7. PUT - Pełna aktualizacja lokalizacji nr 2
+PUT http://localhost:55585/api/locations/2
+Content-Type: application/json
+
+{
+  "city": "Krakow",
+  "country": "Poland",
+  "latitude": 50.0614,
+  "longitude": 19.9366
+}
+
+### 8. QUERY METHOD - Wyszukiwanie lokalizacji wg kraju (stronicowane)
+GET http://localhost:55585/api/locations/search/findByCountry?country=Poland&page=0&size=5
+
+### 9. QUERY METHOD - Wyszukiwanie pojedynczej lokalizacji wg miasta
+GET http://localhost:55585/api/locations/search/findByCity?city=Warsaw
+
+### 10. QUERY METHOD - Wyszukiwanie pomiarów wg daty (>=) i lokalizacji
+GET http://localhost:55585/api/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-01&location=http://localhost:55585/api/locations/1
+
+### 11. DELETE - Usunięcie lokalizacji nr 2
+DELETE http://localhost:55585/api/locations/2
